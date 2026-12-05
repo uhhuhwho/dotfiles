@@ -16,6 +16,6 @@ hl.monitor({
     disabled = false,
     mode = "preferred",
     position = "0x0",
-    scale = 1.2,
+    scale = 1.33,
     cm = "srgb",
 })

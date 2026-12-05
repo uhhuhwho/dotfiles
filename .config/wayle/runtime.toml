@@ -4,7 +4,7 @@ font-mono = "FiraCode Nerd Font Mono"
 tearing-mode = true
 
 [bar]
-scale = 0.699999988079071
+scale = 0.6499999761581421
 padding = 0.5
 module-gap = 0.30000001192092896
 bg = "transparent"
@@ -20,10 +20,9 @@ monitor = "*"
 show = true
 left = [
     "dashboard",
-    "cpu",
-    "custom-cpu-boost",
-    "ram",
-    "storage",
+    "custom-cpu-info",
+    "custom-ram-info",
+    "custom-storage-info",
     "hyprland-workspaces",
     "media",
     "separator",
@@ -60,6 +59,9 @@ red = "#f38ba8"
 yellow = "#f9e2af"
 green = "#a6e3a1"
 blue = "#74c7ec"
+
+[modules.battery]
+right-click = "/home/badreddine/dotfiles/scripts/hardware/common/battery-info.sh"
 
 [modules.brightness]
 scroll-up = "brightnessctl set 1%+"
@@ -115,8 +117,8 @@ format = "{{ percent }}% {{free_gib}} GiB"
 icon-scale = 1.5
 
 [[modules.custom]]
-id = "cpu-boost"
-command = "/home/badreddine/dotfiles/scripts/hardware/common/cpu-turbo-boost.sh wayle"
+id = "cpu-info"
+command = "/home/badreddine/dotfiles/scripts/hardware/common/cpu-info.sh"
 mode = "poll"
 interval-ms = 2000
 restart-policy = "never"
@@ -124,26 +126,73 @@ restart-interval-ms = 1000
 format = "{{ text }}"
 tooltip-format = "{{ tooltip }}"
 hide-if-empty = false
-icon-name = "ld-zap-symbolic"
+icon-name = "ld-cpu-symbolic"
 icon-show = true
 icon-color = "auto"
-icon-bg-color = "auto"
+icon-bg-color = "blue"
 label-show = true
-label-color = "auto"
+label-color = "blue"
 label-max-length = 0
 button-bg-color = "bg-surface-elevated"
 border-show = false
-border-color = "auto"
-left-click = "/home/badreddine/dotfiles/scripts/hardware/common/cpu-turbo-boost.sh toggle"
-right-click = ""
-middle-click = ""
+border-color = "blue"
+left-click = ""
+right-click = "kitty -e btop"
+middle-click = "missioncenter"
 scroll-up = ""
 scroll-down = ""
-on-action = "/home/badreddine/dotfiles/scripts/hardware/common/cpu-turbo-boost.sh wayle"
 
-[modules.custom.icon-map]
-off = "ld-leaf-symbolic"
-on = "ld-zap-symbolic"
+[[modules.custom]]
+id = "storage-info"
+command = "/home/badreddine/dotfiles/scripts/hardware/common/storage-info.sh"
+mode = "poll"
+interval-ms = 15000
+restart-policy = "never"
+restart-interval-ms = 1000
+format = "{{ text }}"
+tooltip-format = "{{ tooltip }}"
+hide-if-empty = false
+icon-name = "ld-hard-drive-symbolic"
+icon-show = true
+icon-color = "auto"
+icon-bg-color = "yellow"
+label-show = true
+label-color = "yellow"
+label-max-length = 0
+button-bg-color = "bg-surface-elevated"
+border-show = false
+border-color = "yellow"
+left-click = ""
+right-click = "baobab"
+middle-click = "kitty -e sh -c 'lsblk -o NAME,SIZE,FSTYPE,FSUSE%,MOUNTPOINTS; echo; df -h -x tmpfs -x devtmpfs -x efivarfs; echo; read -n 1 -s -r -p \"Press any key to close...\"'"
+scroll-up = ""
+scroll-down = ""
+
+[[modules.custom]]
+id = "ram-info"
+command = "/home/badreddine/dotfiles/scripts/hardware/common/ram-info.sh"
+mode = "poll"
+interval-ms = 3000
+restart-policy = "never"
+restart-interval-ms = 1000
+format = "{{ text }}"
+tooltip-format = "{{ tooltip }}"
+hide-if-empty = false
+icon-name = "ld-memory-stick-symbolic"
+icon-show = true
+icon-color = "auto"
+icon-bg-color = "green"
+label-show = true
+label-color = "green"
+label-max-length = 0
+button-bg-color = "bg-surface-elevated"
+border-show = false
+border-color = "green"
+left-click = ""
+right-click = "kitty -e btop"
+middle-click = "missioncenter"
+scroll-up = ""
+scroll-down = ""
 
 [osd]
 enabled = true
