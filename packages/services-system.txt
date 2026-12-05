@@ -20,6 +20,7 @@ remote-fs.target
 seatd.service
 systemd-timesyncd.service
 systemd-userdbd.socket
+thermald.service
 tuned-ppd.service
 tuned.service
 ufw.service

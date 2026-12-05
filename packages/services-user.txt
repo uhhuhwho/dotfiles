@@ -1,5 +1,7 @@
 agentbox.service
 gnome-keyring-daemon.socket
+htis-backup.timer
+htis.service
 hyprpaper.service
 openclaw-gateway.service
 p11-kit-server.socket

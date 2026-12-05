@@ -101,6 +101,8 @@ label-max-length = 15
 label-show = false
 
 [modules.notifications]
+icon-source = "application"
+popup-position = "bottom-right"
 popup-max-visible = 10
 
 [modules.power]

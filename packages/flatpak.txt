@@ -1,5 +1,6 @@
 ai.jan.Jan
 app.drey.EarTag
+app.rufin.rufin
 ar.xjuan.Cambalache
 com.belmoussaoui.Decoder
 com.freerdp.FreeRDP

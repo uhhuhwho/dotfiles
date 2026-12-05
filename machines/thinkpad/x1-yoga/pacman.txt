@@ -1,0 +1,7 @@
+amd-ucode
+intel-media-driver
+intel-ucode
+lib32-vulkan-intel
+lib32-vulkan-radeon
+vulkan-intel
+vulkan-radeon

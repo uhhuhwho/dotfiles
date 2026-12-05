@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Downhill Revived
+GenericName=Downhill Domination PC Port
+Comment=Downhill Domination native PC port with modern enhancements and online multiplayer
+Exec="/home/badreddine/Games/Downhill Revived/DownhillRevived.AppImage" %u
+Path=/home/badreddine/Games/Downhill Revived
+Icon=/home/badreddine/.local/share/icons/custom-apps/downhill-revived.png
+Terminal=false
+Categories=Game;ArcadeGame;SportsGame;
+StartupWMClass=DownhillRevived
+Keywords=downhill;domination;ps2;bike;racing;game;

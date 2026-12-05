@@ -38,7 +38,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")
     hl.exec_cmd("swaync")
     -- Others
-    hl.exec_cmd("waypaper --restore & while true; do sleep 150; waypaper --random; done")
+    hl.exec_cmd("waypaper --restore & while true; do sleep 300; waypaper --random; done")
     hl.exec_cmd("nm-applet")
     hl.exec_cmd("blueman-applet")
     -- Clipboard (cliphist)
@@ -350,6 +350,24 @@ hl.device({
     accel_profile = "flat",     -- Pure 1:1 movement without erratic jumps
 })
 
+-- Touchpad (ThinkPad X1 Yoga Gen 6 Synaptics)
+hl.device({
+    name = "syna8008:00-06cb:ce58-touchpad",
+    enabled = true,
+    sensitivity = 0.1,
+    natural_scroll = true,
+    scroll_factor = 1.2,
+    tap_to_click = true,
+})
+
+-- TrackPoint (ThinkPad X1 Yoga Gen 6 ELAN)
+hl.device({
+    name = "tpps/2-elan-trackpoint",
+    enabled = true,
+    sensitivity = 0.5,          -- Boost speed (range is -1.0 to 1.0)
+    accel_profile = "flat",     -- Pure 1:1 movement without erratic jumps
+})
+
 -----------------
 ---- GESTURES ---
 -----------------
@@ -513,10 +531,10 @@ hl.bind(mainMod .. " + SHIFT + right", hl.dsp.window.swap({ direction = "right" 
 hl.bind(mainMod .. " + SHIFT + up",    hl.dsp.window.swap({ direction = "up" }))
 hl.bind(mainMod .. " + SHIFT + down",  hl.dsp.window.swap({ direction = "down" }))
 
--- Persistent Workspaces (1 to 8) & Keybindings
+-- Persistent Workspaces (1 to 8) & Keybindings // Changed to 6
 -- Switch workspaces with mainMod + F1-F8 or mainMod + 1-8
 -- Move active window to workspace with mainMod + SHIFT + F1-F8 or mainMod + SHIFT + 1-8
-for i = 1, 8 do
+for i = 1, 6 do
     hl.workspace_rule({ workspace = tostring(i), persistent = true })
     hl.bind(mainMod .. " + F" .. i,            hl.dsp.focus({ workspace = i }))
     hl.bind(mainMod .. " + SHIFT + F" .. i,    hl.dsp.window.move({ workspace = i }))

@@ -17,6 +17,6 @@
     "editor.wordWrap": "on",
     "git.openRepositoryInParentFolders": "never",
     "chat.titleBar.openInAgentsWindow.enabled": false,
-    "workbench.colorTheme": "Visual Studio 2019 Dark",
-    "chatgpt.openOnStartup": true
+    "chatgpt.openOnStartup": true,
+    "workbench.colorTheme": "Dark Modern"
 }

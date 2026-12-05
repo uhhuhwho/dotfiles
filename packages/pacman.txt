@@ -62,6 +62,7 @@ fontforge
 foremost
 freecad
 fsearch
+fwupd
 fzf
 gamemode
 gamescope
@@ -252,6 +253,7 @@ reflector
 renderdoc
 ristretto
 rosegarden
+rustup
 rz-cutter
 rz-ghidra
 scons
@@ -266,6 +268,7 @@ smartmontools
 snap-pac
 snapper
 sniffnet
+sof-firmware
 spectacle
 spirv-cross
 spirv-headers
@@ -276,10 +279,14 @@ steam
 synfigstudio
 systemsettings
 terminus-font
+tesseract-data-ara
+tesseract-data-eng
+tesseract-data-fra
 testdisk
 texinfo
 texlive-langarabic
 texlive-meta
+thermald
 thunar
 thunar-archive-plugin
 thunar-media-tags-plugin
