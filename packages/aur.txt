@@ -25,4 +25,5 @@ waybar-git
 wayle-bin
 waypaper
 winboat-bin
+wvkbd
 yay-bin-debug

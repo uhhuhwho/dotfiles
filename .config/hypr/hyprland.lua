@@ -444,6 +444,11 @@ hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(terminal))
 -- Bind the blue ThinkVantage button to toggle ThinkLight on ThinkPad X230
 hl.bind("XF86Launch1", hl.dsp.exec_cmd('"$HOME/dotfiles/scripts/hardware/thinkpad/thinklight-toggle.sh"'))
 
+-- ThinkPad X1 Yoga 360° hinge tablet-mode switch (lock out keyboard/touchpad/TrackPoint + auto-rotate + OSK)
+hl.bind("switch:on:ThinkPad Extra Buttons",  hl.dsp.exec_cmd('"$HOME/dotfiles/scripts/hardware/thinkpad/tablet-mode.sh" on'),  { locked = true })
+hl.bind("switch:off:ThinkPad Extra Buttons", hl.dsp.exec_cmd('"$HOME/dotfiles/scripts/hardware/thinkpad/tablet-mode.sh" off'), { locked = true })
+hl.bind(mainMod .. " + K",                   hl.dsp.exec_cmd('"$HOME/dotfiles/scripts/hardware/thinkpad/osk-toggle.sh" toggle'))
+
 -- Space -> launcher
 -- hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 -- Vucunae --
