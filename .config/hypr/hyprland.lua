@@ -93,8 +93,7 @@ hl.env("CLUTTER_BACKEND", "wayland")
 -- QT variables
 hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
-hl.env("QT_QPA_PLATFORMTHEME", "qt5ct")
-hl.env("QT_QPA_PLATFORMTHEME","qt6ct")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 -- hl.env("QT_QUICK_CONTROLS_STYLE","org.kde.desktop")
 
 -- GTK variables
@@ -433,7 +432,7 @@ hl.config({
 local mainMod = "SUPER"
 
 -- Lock the screen
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("sh -c 'pgrep -x hypridle >/dev/null && loginctl lock-session || pidof hyprlock || hyprlock'"))
 
 -- Brightness
 hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl s +1%"))

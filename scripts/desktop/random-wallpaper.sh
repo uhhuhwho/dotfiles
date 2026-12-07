@@ -26,6 +26,8 @@ if pgrep -x hyprpaper >/dev/null 2>&1; then
 
     if [[ -n "$WALLPAPER" ]]; then
         hyprctl hyprpaper reload ,"$WALLPAPER"
+        mkdir -p "$HOME/.cache"
+        ln -sf "$WALLPAPER" "$HOME/.cache/current_wallpaper"
         echo "✓ Applied wallpaper: $WALLPAPER"
     else
         echo "No wallpapers found in $WALLPAPER_DIR" >&2

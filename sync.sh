@@ -162,19 +162,30 @@ write_list(os.path.join(pkg_dir, 'aur.txt'), shared_aur, union_existing=False)
 write_list(os.path.join(machine_dir, 'aur.txt'), machine_aur, union_existing=False)
 
 # 3. NPM global packages
-npm_pkgs = set()
-npm_global = os.path.expanduser('~/.npm-global/lib/node_modules')
-if os.path.exists(npm_global):
-    for item in os.listdir(npm_global):
-        if not item.startswith('.'):
-            npm_pkgs.add(item)
-usr_node = '/usr/lib/node_modules'
-if os.path.exists(usr_node):
-    for item in os.listdir(usr_node):
-        p = os.path.join(usr_node, item)
-        res = subprocess.run(['pacman', '-Qo', p], capture_output=True)
-        if res.returncode != 0:
-            npm_pkgs.add(item)
+def list_npm_dir(root: str, check_pacman: bool = False) -> set[str]:
+    found = set()
+    if not os.path.isdir(root):
+        return found
+    for item in os.listdir(root):
+        if item.startswith('.'):
+            continue
+        p = os.path.join(root, item)
+        if item.startswith('@') and os.path.isdir(p):
+            for sub in os.listdir(p):
+                if sub.startswith('.'):
+                    continue
+                sub_path = os.path.join(p, sub)
+                if check_pacman and subprocess.run(['pacman', '-Qo', sub_path], capture_output=True).returncode == 0:
+                    continue
+                found.add(f'{item}/{sub}')
+        else:
+            if check_pacman and subprocess.run(['pacman', '-Qo', p], capture_output=True).returncode == 0:
+                continue
+            found.add(item)
+    return found
+
+npm_pkgs = list_npm_dir(os.path.expanduser('~/.npm-global/lib/node_modules'))
+npm_pkgs |= list_npm_dir('/usr/lib/node_modules', check_pacman=True)
 write_list(os.path.join(pkg_dir, 'npm.txt'), npm_pkgs, union_existing=True)
 
 # 4. Hyprland hyprpm plugins
@@ -265,7 +276,9 @@ find "$HOME/Documents/Apps/AppImages" "$HOME/Applications" -iname '*.appimage' 2
 # Custom-app icons & launchers (small artwork + .desktop files, not the heavy binaries).
 # Launchers are filtered to the ones pointing at ~/Documents/Apps, ~/Applications or our
 # custom icon dir, so waydroid/wine/flatpak-generated entries are left out.
-rm -rf "$DOTFILES_DIR/packages/app-icons" "$DOTFILES_DIR/packages/app-launchers"
+if [[ "$PRUNE_MODE" -eq 1 ]]; then
+    rm -rf "$DOTFILES_DIR/packages/app-icons" "$DOTFILES_DIR/packages/app-launchers"
+fi
 mkdir -p "$DOTFILES_DIR/packages/app-icons" "$DOTFILES_DIR/packages/app-launchers"
 cp -r "$HOME/.local/share/icons/custom-apps/." "$DOTFILES_DIR/packages/app-icons/" 2>/dev/null || true
 (cd "$HOME/.local/share/applications" 2>/dev/null \

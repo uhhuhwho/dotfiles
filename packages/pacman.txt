@@ -60,6 +60,7 @@ flatpak
 flatpak-kcm
 fontforge
 foremost
+fprintd
 freecad
 fsearch
 fwupd
@@ -253,6 +254,7 @@ reflector
 renderdoc
 ristretto
 rosegarden
+rustdesk
 rustup
 rz-cutter
 rz-ghidra

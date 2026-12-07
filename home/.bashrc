@@ -72,7 +72,7 @@ alias clr='clear'
 alias q='exit'
 alias cc='clear'
 alias CLEAR='clear'
-alias sourcebash="source ~/.bashrc & echo Done!"
+alias sourcebash="source ~/.bashrc && echo Done!"
 
 # Launch file manager in current directory silently in the background
 alias fm="xdg-open . >/dev/null 2>&1 & disown"
@@ -126,7 +126,9 @@ alias sysctlinfo='systemctl list-unit-files --type=service --state=enabled'
 alias rebuildfontscach='fc-cache -f -v'
 
 # User & Permission Helper
-alias addtogroup='sudo usermod -aG $USER'
+addtogroup() {
+    sudo usermod -aG "$1" "$USER"
+}
 
 # Hardware & Power Control (Scripts in ~/dotfiles/scripts/hardware/)
 alias fans='sudo python3 "$HOME/dotfiles/scripts/hardware/hp-omen/hp-fan-control.py"'
@@ -275,8 +277,4 @@ if [[ $- == *i* && -d "$HOME/dotfiles/.git" ]]; then
         echo -e "\033[1;33m💡 Dotfiles have unsaved changes. Run '\033[1;36mdotsync\033[1;33m' to backup.\033[0m"
     fi
 fi
-
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/badreddine/.lmstudio/bin"
-# End of LM Studio CLI section
 

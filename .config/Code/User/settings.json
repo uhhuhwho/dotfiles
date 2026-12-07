@@ -18,5 +18,6 @@
     "git.openRepositoryInParentFolders": "never",
     "chat.titleBar.openInAgentsWindow.enabled": false,
     "chatgpt.openOnStartup": true,
-    "workbench.colorTheme": "Dark Modern"
+    "workbench.colorTheme": "Dark Modern",
+    "editor.textMateWebAssembly": true
 }

@@ -4,7 +4,7 @@ font-mono = "FiraCode Nerd Font Mono"
 tearing-mode = true
 
 [bar]
-scale = 0.6499999761581421
+scale = 0.75
 padding = 0.5
 module-gap = 0.30000001192092896
 bg = "transparent"
@@ -61,7 +61,7 @@ green = "#a6e3a1"
 blue = "#74c7ec"
 
 [modules.battery]
-right-click = "/home/badreddine/dotfiles/scripts/hardware/common/battery-info.sh"
+right-click = "$HOME/dotfiles/scripts/hardware/common/battery-info.sh"
 
 [modules.brightness]
 scroll-up = "brightnessctl set 1%+"
@@ -118,7 +118,7 @@ icon-scale = 1.5
 
 [[modules.custom]]
 id = "cpu-info"
-command = "/home/badreddine/dotfiles/scripts/hardware/common/cpu-info.sh"
+command = "$HOME/dotfiles/scripts/hardware/common/cpu-info.sh"
 mode = "poll"
 interval-ms = 2000
 restart-policy = "never"
@@ -144,7 +144,7 @@ scroll-down = ""
 
 [[modules.custom]]
 id = "storage-info"
-command = "/home/badreddine/dotfiles/scripts/hardware/common/storage-info.sh"
+command = "$HOME/dotfiles/scripts/hardware/common/storage-info.sh"
 mode = "poll"
 interval-ms = 15000
 restart-policy = "never"
@@ -164,13 +164,13 @@ border-show = false
 border-color = "yellow"
 left-click = ""
 right-click = "baobab"
-middle-click = "kitty -e sh -c 'lsblk -o NAME,SIZE,FSTYPE,FSUSE%,MOUNTPOINTS; echo; df -h -x tmpfs -x devtmpfs -x efivarfs; echo; read -n 1 -s -r -p \"Press any key to close...\"'"
+middle-click = """kitty -e sh -c 'lsblk -o NAME,SIZE,FSTYPE,FSUSE%,MOUNTPOINTS; echo; df -h -x tmpfs -x devtmpfs -x efivarfs; echo; read -n 1 -s -r -p "Press any key to close..."'"""
 scroll-up = ""
 scroll-down = ""
 
 [[modules.custom]]
 id = "ram-info"
-command = "/home/badreddine/dotfiles/scripts/hardware/common/ram-info.sh"
+command = "$HOME/dotfiles/scripts/hardware/common/ram-info.sh"
 mode = "poll"
 interval-ms = 3000
 restart-policy = "never"
